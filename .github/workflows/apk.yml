@@ -1,0 +1,15 @@
+name: apk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m zipfile -e dentaldesk.zip . && bash dentaldesk/build.sh apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dentaldesk-apk
+          path: dentaldesk/build/apk/*.apk
