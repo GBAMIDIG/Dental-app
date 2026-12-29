@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: unzip -q -o dentaldesk.zip && bash dentaldesk/build.sh ${{ matrix.target }}
+      - run: python -m zipfile -e dentaldesk.zip . && bash dentaldesk/build.sh ${{ matrix.target }}
         shell: bash
       - uses: actions/upload-artifact@v6
         with:
